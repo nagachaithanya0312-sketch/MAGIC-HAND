@@ -36,7 +36,7 @@ export function ThemePortalSelector({
             <span className="portal-orb-spark s2" />
             <span className="portal-orb-spark s3" />
           </span>
-          <span className="portal-name">BLACK MAGIC</span>
+          <span className="portal-name">BLACK SHEET</span>
           <span className="portal-caption">Neon luminescence</span>
         </button>
 
@@ -54,7 +54,7 @@ export function ThemePortalSelector({
             <span className="portal-orb-spark s2" />
             <span className="portal-orb-spark s3" />
           </span>
-          <span className="portal-name">WHITE MAGIC</span>
+          <span className="portal-name">WHITE SHEET</span>
           <span className="portal-caption">Pastel calligraphy</span>
         </button>
       </div>

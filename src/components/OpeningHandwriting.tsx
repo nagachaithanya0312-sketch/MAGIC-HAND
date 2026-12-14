@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import type { MagicTheme, ParticleEmitterHandle } from '../types'
+import { OpeningSparkAudio } from '../utils/openingSparkAudio'
 
 interface StrokeDef {
   id: string
@@ -206,6 +207,8 @@ export function OpeningHandwriting({
 
     const svgPoint = svg.createSVGPoint()
     let lastSparkAt = 0
+    const sparkAudio = new OpeningSparkAudio()
+    sparkAudio.init()
 
     const updateNibPosition = (path: SVGPathElement, offsetX: number, dist: number) => {
       const pt = path.getPointAtLength(dist)
@@ -223,12 +226,14 @@ export function OpeningHandwriting({
           const screenPt = svgPoint.matrixTransform(ctm)
           particleRef.current?.emitNibSpark(screenPt.x, screenPt.y, [196, 240, 255])
         }
+        sparkAudio.emitSpark()
       }
     }
 
     const tl = gsap.timeline({
       delay: 0.85,
       onComplete: () => {
+        sparkAudio.dispose()
         if (!completedRef.current) {
           completedRef.current = true
           onCompleteRef.current()
@@ -291,6 +296,7 @@ export function OpeningHandwriting({
 
     return () => {
       tl.kill()
+      sparkAudio.dispose()
     }
   }, [particleRef, reducedMotion, skipAnimation])
 
